@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>메리가든스냅 · 예약 계약 신청서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  :root {
+    --bg: #FBF8F4;
+    --surface: #FFFFFF;
+    --card: #FFFFFF;
+    --ink: #201D1A;
+    --ink-muted: #726A62;
+    --line: #E8E0D5;
+    --accent: #B08253;
+    --accent-light: #F6EDE2;
+    --accent-dark: #8E6237;
+    --radius: 16px;
+    --shadow: 0 4px 20px rgba(32, 29, 26, 0.06);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .wrap {
+    max-width: 580px;
+    margin: 0 auto;
+    padding: 24px 18px 60px;
+  }
+
+  .header {
+    text-align: center;
+    padding: 20px 0 28px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 24px;
+  }
+  .brand-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .brand-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+  .brand-desc {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin: 0;
+    word-break: keep-all;
+  }
+
+  .section-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .section-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title span.num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .field {
+    margin-bottom: 14px;
+  }
+  .field:last-child { margin-bottom: 0; }
+  label.lbl {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  label.lbl span.req {
+    color: #C25E5E;
+    margin-left: 2px;
+  }
+  .hint {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  input[type="text"], input[type="tel"], input[type="date"], input[type="time"], select, textarea {
+    width: 100%;
+    background: #FAFAFA;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--ink);
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #FFFFFF;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 85px;
+    line-height: 1.5;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  /* Radio & Checkbox styling */
+  .radio-group, .check-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chip-radio {
+    flex: 1;
+    min-width: 120px;
+  }
+  .chip-radio input { display: none; }
+  .chip-radio label {
+    display: block;
+    text-align: center;
+    background: #FAFAFA;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 8px;
+    font-size: 14px;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .chip-radio input:checked + label {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    color: var(--accent-dark);
+    font-weight: 600;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #FAFAFA;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-bottom: 6px;
+    width: 100%;
+  }
+  .check-item input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--accent);
+  }
+
+  /* Account info box */
+  .bank-box {
+    background: var(--accent-light);
+    border: 1px solid rgba(176, 130, 83, 0.35);
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 10px;
+    font-size: 13.5px;
+  }
+  .bank-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+  .bank-acc {
+    font-family: monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent-dark);
+  }
+
+  .terms-box {
+    background: #F8F6F2;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--ink-muted);
+    margin-bottom: 12px;
+  }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--ink);
+    color: #FAF8F4;
+    border: none;
+    border-radius: 14px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(32, 29, 26, 0.2);
+    transition: transform 0.1s, opacity 0.15s;
+  }
+  .btn-submit:active { transform: scale(0.99); opacity: 0.9; }
+
+  /* Success Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-card {
+    background: var(--surface);
+    width: 100%;
+    max-width: 480px;
+    border-radius: 18px;
+    padding: 24px 20px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .modal-card h3 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 20px;
+    margin: 0 0 8px;
+    text-align: center;
+  }
+  .modal-card p {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    text-align: center;
+    margin: 0 0 16px;
+  }
+  .result-text {
+    background: #F8F6F2;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    user-select: all;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+  .btn-kakao {
+    width: 100%;
+    background: #FEE500;
+    color: #191919;
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 8px;
+  }
+  .btn-copy {
+    width: 100%;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="header">
+    <div class="brand-sub">Merry Garden Snap</div>
+    <h1 class="brand-title">본식 아이폰스냅 예약 신청서</h1>
+    <p class="brand-desc">가장 아름다운 순간을 자연스럽고 감각적으로 담아드립니다.<br>아래 양식을 작성해 주시면 예약 안내를 도와드립니다.</p>
+  </header>
+
+  <form id="contract-form" onsubmit="handleSubmit(event)">
+    <!-- 1. 신랑·신부님 정보 -->
+    <section class="section-card">
+      <h2 class="section-title"><span class="num">01</span> 신랑 · 신부님 정보</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label class="lbl">신부님 성함<span class="req">*</span></label>
+          <input type="text" id="bride_name" required placeholder="예: 김지연">
+        </div>
+        <div class="field">
+          <label class="lbl">신랑님 성함</label>
+          <input type="text" id="groom_name" placeholder="예: 박민수">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label class="lbl">신부님 연락처<span class="req">*</span></label>
+          <input type="tel" id="bride_phone" required placeholder="010-0000-0000">
+        </div>
+        <div class="field">
+          <label class="lbl">신랑님 연락처</label>
+          <input type="tel" id="groom_phone" placeholder="010-0000-0000">
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 예식 정보 -->
+    <section class="section-card">
+      <h2 class="section-title"><span class="num">02</span> 예식 일정 및 장소</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label class="lbl">예식 일자<span class="req">*</span></label>
+          <input type="date" id="wedding_date" required>
+        </div>
+        <div class="field">
+          <label class="lbl">예식 시간<span class="req">*</span></label>
+          <input type="time" id="wedding_time" required value="12:00">
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl">웨딩홀 및 홀 명<span class="req">*</span></label>
+        <input type="text" id="venue" required placeholder="예: 루이비스 문정점 아모리스홀">
+        <div class="hint">층수 및 홀 명까지 함께 적어주시면 동선 파악에 큰 도움이 됩니다.</div>
+      </div>
+    </section>
+
+    <!-- 3. 촬영 상품 및 옵션 -->
+    <section class="section-card">
+      <h2 class="section-title"><span class="num">03</span> 촬영 상품 및 옵션 선택</h2>
+      <div class="field">
+        <label class="lbl">예약 상품<span class="req">*</span></label>
+        <select id="package" required>
+          <option value="스페셜 본식 아이폰스냅">스페셜 본식 아이폰스냅 (신부대기실 ~ 본식 ~ 원판)</option>
+          <option value="베이직 본식 아이폰스냅">베이직 본식 아이폰스냅</option>
+          <option value="기타 / 상담 후 결정">기타 / 상담 후 결정</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="lbl">지정 작가</label>
+        <select id="photographer">
+          <option value="지정 없음 (스케줄 배정)">지정 없음 (스케줄 자동 배정)</option>
+          <option value="대표 지정">대표 지정 (+100,000원)</option>
+          <option value="실장 1 지정">실장 1 지정</option>
+          <option value="실장 2 지정">실장 2 지정</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="lbl">추가 옵션 (해당되는 항목 체크)</label>
+        <label class="check-item">
+          <input type="checkbox" name="opt" value="2부 연회장 촬영"> 2부 연회장/애프터 촬영 (+50,000원)
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="opt" value="원판 촬영 포함"> 원판 촬영 포함
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="opt" value="아이폰 서브 1인 추가"> 아이폰 작가 1인 추가 (듀얼 촬영)
+        </label>
+      </div>
+
+      <div class="field">
+        <label class="lbl">초상권 활용 동의 여부<span class="req">*</span></label>
+        <div class="radio-group">
+          <div class="chip-radio">
+            <input type="radio" id="portrait_y" name="portrait" value="동의" checked>
+            <label for="portrait_y">동의 (인스타/블로그 업로드)</label>
+          </div>
+          <div class="chip-radio">
+            <input type="radio" id="portrait_n" name="portrait" value="비동의">
+            <label for="portrait_n">비동의 (비공개)</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl">짝꿍 코드 (없을 경우 생략)</label>
+        <input type="text" id="buddy_code" placeholder="예: 270221조예지">
+        <div class="hint">짝꿍 코드 입력 시 10,000원 할인이 적용됩니다.</div>
+      </div>
+
+      <div class="field">
+        <label class="lbl">예약 경로</label>
+        <select id="source">
+          <option value="인스타그램">인스타그램</option>
+          <option value="네이버 / 블로그">네이버 / 블로그</option>
+          <option value="지인 소개">지인 소개</option>
+          <option value="웨딩 카페 / 커뮤니티">웨딩 카페 / 커뮤니티</option>
+          <option value="카카오톡 채널">카카오톡 채널</option>
+          <option value="기타">기타</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="lbl">사전 요청사항 및 선호 구도</label>
+        <textarea id="memo" placeholder="예: 신부대기실 거울 셀카 컷, 부모님 입장 투샷, 어두운 홀 핀조명 느낌 등 희망하시는 컷을 적어주세요."></textarea>
+      </div>
+    </section>
+
+    <!-- 4. 예약금 안내 및 규정 -->
+    <section class="section-card">
+      <h2 class="section-title"><span class="num">04</span> 예약금 및 계약 규정 안내</h2>
+      <div class="bank-box">
+        <div class="bank-row">
+          <span>예약 계약금</span>
+          <strong>100,000원</strong>
+        </div>
+        <div class="bank-row">
+          <span>입금 계좌</span>
+          <span class="bank-acc">토스뱅크 1000-1908-5348</span>
+        </div>
+        <div style="font-size:12px; color:var(--accent-dark); margin-top:4px;">예금주: 메리가든스냅</div>
+      </div>
+
+      <div class="terms-box" style="margin-top:12px;">
+        • 10만원 입금 완료 후 카카오톡 채널로 알려주시면 예약 완료 처리됩니다.<br>
+        • 이벤트 페이백 금액과는 별도로, 취소 시 발생되는 위약금은 10만원으로 동일합니다.<br>
+        • 일정 변경 및 취소는 예식 일자로부터 30일 전까지 가능하며, 취소 시 예약 계약금은 환불되지 않습니다.<br>
+        • 계약 완료 후 법적 효력이 있는 계약서가 제작되어 예식 2주 전까지 별도로 송부됩니다.
+      </div>
+
+      <label class="check-item" style="background:#FFF;">
+        <input type="checkbox" id="terms_agree" required>
+        <span>위 안내 사항 및 취소/환불 규정을 확인하였으며 동의합니다. <strong style="color:#C25E5E;">(필수)</strong></span>
+      </label>
+    </section>
+
+    <button type="submit" class="btn-submit">예약 신청서 작성 완료하기</button>
+  </form>
+</div>
+
+<!-- Complete Modal -->
+<div class="modal-overlay" id="success-modal">
+  <div class="modal-card">
+    <h3>신청서가 완성되었습니다! 💐</h3>
+    <p>아래 내용을 복사하여 메리가든스냅 카카오톡 채널에 전달해 주시면 확인 후 즉시 예약 확정을 도와드립니다.</p>
+    <div class="result-text" id="result-summary"></div>
+    <button class="btn-kakao" onclick="copyResult()">카카오톡 전달용 양식 복사하기</button>
+    <button class="btn-copy" onclick="closeModal()">닫기</button>
+  </div>
+</div>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  if (!document.getElementById('terms_agree').checked) {
+    alert('계약 규정 동의가 필요합니다.');
+    return;
+  }
+
+  const bride = document.getElementById('bride_name').value.trim();
+  const groom = document.getElementById('groom_name').value.trim();
+  const bridePhone = document.getElementById('bride_phone').value.trim();
+  const groomPhone = document.getElementById('groom_phone').value.trim();
+  const date = document.getElementById('wedding_date').value;
+  const time = document.getElementById('wedding_time').value;
+  const venue = document.getElementById('venue').value.trim();
+  const pkg = document.getElementById('package').value;
+  const photographer = document.getElementById('photographer').value;
+  const portrait = document.querySelector('input[name="portrait"]:checked').value;
+  const buddy = document.getElementById('buddy_code').value.trim();
+  const source = document.getElementById('source').value;
+  const memo = document.getElementById('memo').value.trim();
+
+  const checkedOpts = [];
+  document.querySelectorAll('input[name="opt"]:checked').forEach(el => checkedOpts.push(el.value));
+
+  const text = `📋계약서
+
+- 예약 경로 : ${source || '카카오톡 채널'}
+- 지정 작가 : ${photographer}
+- 예약 상품 : ${pkg}
+- 추가 옵션 : ${checkedOpts.length ? checkedOpts.join(', ') : '없음'}
+- 초상권 동의 여부 : ${portrait}
+- 신부님 성함 : ${bride}
+- 신랑님 성함 : ${groom || '미정'}
+- 신부님 연락처 : ${bridePhone}
+- 신랑님 연락처 : ${groomPhone || '미정'}
+- 웨딩홀 : ${venue}
+- 예식 일자, 시간 : ${date} ${time}
+- 짝꿍 코드 : ${buddy || '없음'}
+- 사전 요청사항 : ${memo || '없음'}
+- 예약금 입금 계좌 번호 : 토스뱅크 1000-1908-5348 (입금자명: ${bride})
+- 10만원 입금 완료 후 연락주시면 예약 완료 처리 해드리겠습니다! (이벤트 페이백 금액과는 별도로, 취소 시 발생되는 위약금은 10만원으로 동일합니다)
+- 일정 변경 및 취소는 예식 일자로 부터 30일까지 가능하며, 취소 시 예약 계약금은 환불되지 않습니다.
+- 계약 완료 후 법적 효력 발생할 수 있는 계약서 제작하여 예식 2주 전까지 따로 송부드릴 예정입니다.`;
+
+  document.getElementById('result-summary').textContent = text;
+  document.getElementById('success-modal').classList.add('open');
+}
+
+function copyResult() {
+  const text = document.getElementById('result-summary').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    alert('계약 양식이 복사되었습니다! 카카오톡 채널 채팅창에 붙여넣어 주세요 :)');
+  }).catch(() => {
+    alert('텍스트를 길게 눌러 복사해 주세요!');
+  });
+}
+
+function closeModal() {
+  document.getElementById('success-modal').classList.remove('open');
+}
+</script>
+</body>
+</html>
