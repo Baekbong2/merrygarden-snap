@@ -660,11 +660,33 @@ function handleSubmit(e) {
 
 function copyResult() {
   const text = document.getElementById('result-summary').textContent;
-  navigator.clipboard.writeText(text).then(() => {
-    alert('계약 양식이 복사되었습니다! 카카오톡 채널 채팅창에 붙여넣어 주세요 :)');
-  }).catch(() => {
-    alert('텍스트를 길게 눌러 복사해 주세요!');
-  });
+  const fallbackCopy = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    if (ok) {
+      alert('계약 양식이 복사되었습니다! 채팅창에 붙여넣어 주세요 :)');
+    } else {
+      alert('아래 양식 글자를 길게 눌러 전체 선택 후 복사해 주세요!');
+    }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      alert('계약 양식이 복사되었습니다! 채팅창에 붙여넣어 주세요 :)');
+    }).catch(fallbackCopy);
+  } else {
+    fallbackCopy();
+  }
 }
 
 function closeModal() {
