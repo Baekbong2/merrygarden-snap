@@ -674,9 +674,10 @@
     <div class="filter-bar">
       <button class="filter-btn artist-btn active" onclick="setArtistFilter('all', this)">전체 작가</button>
       <button class="filter-btn artist-btn" onclick="setArtistFilter('대표 작가', this)">대표 작가</button>
-      <button class="filter-btn artist-btn" onclick="setArtistFilter('루아 실장', this)">루아 실장</button>
       <button class="filter-btn artist-btn" onclick="setArtistFilter('벨라 실장', this)">벨라 실장</button>
+      <button class="filter-btn artist-btn" onclick="setArtistFilter('루아 실장', this)">루아 실장</button>
     </div>
+    <div id="artist-bio" style="display:none; max-width:620px; margin:-12px auto 24px; padding:11px 16px; background:var(--soft); border:1px solid var(--line); text-align:center; font-size:13px; color:#4A4A4A; line-height:1.6;"></div>
 
     <div class="portfolio-grid" id="portfolio-grid"></div>
     <p class="ed-note" style="text-align:center; margin-top:34px;">
@@ -1019,10 +1020,25 @@ const PORTFOLIO_ITEMS = [
   { title: 'Wood Chapel Mood', hall: 'Chapel', artist: '루아 실장', note: 'Coming Soon', cover: '', photos: [] }
 ];
 
+const ARTIST_BIOS = {
+  '대표 작가': '<strong>대표 작가 · 서울</strong> — iPhone 17 Pro / 16 Pro 2대 운용 · 전 상품 색감 보정과 고객 관리를 직접 총괄합니다.',
+  '벨라 실장': '<strong>벨라 실장 · 서울</strong> — 5년차 에디터 경력의 섬세한 시선 · 서울·수원·용인·안양 전 지역 출장비 무료',
+  '루아 실장': '<strong>루아 실장 · 부산</strong> — iPhone 18 Pro 운용 · 부산 전 지역 출장비 무료 · 오픈 이벤트 -2만원 진행 중'
+};
+
 let currentHall = 'all';
 let currentArtist = 'all';
 
 function renderPortfolio() {
+  const bioEl = document.getElementById('artist-bio');
+  if (bioEl) {
+    if (currentArtist !== 'all' && ARTIST_BIOS[currentArtist]) {
+      bioEl.innerHTML = ARTIST_BIOS[currentArtist];
+      bioEl.style.display = 'block';
+    } else {
+      bioEl.style.display = 'none';
+    }
+  }
   const grid = document.getElementById('portfolio-grid');
   const list = PORTFOLIO_ITEMS.filter(i =>
     (currentHall === 'all' || i.hall === currentHall) &&
