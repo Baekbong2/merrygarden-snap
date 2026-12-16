@@ -632,9 +632,9 @@
   <section id="tab-portfolio" class="tab-panel active">
     <div class="filter-bar">
       <button class="filter-btn active" onclick="filterPortfolio('all', this)">All</button>
-      <button class="filter-btn" onclick="filterPortfolio('대표 작가', this)">대표 작가</button>
-      <button class="filter-btn" onclick="filterPortfolio('루아 실장', this)">루아 실장</button>
-      <button class="filter-btn" onclick="filterPortfolio('벨라 실장', this)">벨라 실장</button>
+      <button class="filter-btn" onclick="filterPortfolio('Dark', this)">Dark</button>
+      <button class="filter-btn" onclick="filterPortfolio('White', this)">White</button>
+      <button class="filter-btn" onclick="filterPortfolio('Chapel', this)">Chapel</button>
     </div>
 
     <div class="portfolio-grid" id="portfolio-grid"></div>
@@ -954,35 +954,39 @@
   </div>
 </div>
 
-<!-- Lightbox Modal -->
+<!-- Hall Album Modal -->
 <div class="modal-overlay" id="lightbox-modal" onclick="closeLightbox(event)">
-  <div class="lightbox-card" onclick="event.stopPropagation()">
-    <img id="lb-img" src="" alt="">
-    <div class="lightbox-title" id="lb-title"></div>
-    <div class="lightbox-meta" id="lb-meta"></div>
-    <button class="btn-copy" onclick="closeLightbox()">닫기</button>
+  <div class="lightbox-card" onclick="event.stopPropagation()" style="max-height:88vh; overflow-y:auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <div style="text-align:left;">
+        <div class="lightbox-title" id="lb-title" style="margin:0;"></div>
+        <div class="lightbox-meta" id="lb-meta" style="margin:2px 0 0;"></div>
+      </div>
+      <button class="btn-copy" style="width:auto; padding:6px 14px;" onclick="closeLightbox()">닫기</button>
+    </div>
+    <div id="lb-photos" style="display:flex; flex-direction:column; gap:12px;"></div>
   </div>
 </div>
 
 <script>
 const PORTFOLIO_ITEMS = [
-  { title: 'Merry Garden Signature', sub: '대표 작가 · Garden Mood', artist: '대표 작가', img: 'signature.jpg' },
-  { title: 'Grand Moment Busan', sub: '루아 실장 · Coming Soon', artist: '루아 실장', img: '' },
-  { title: 'Louisbis Munjeong', sub: '벨라 실장 · Coming Soon', artist: '벨라 실장', img: '' },
-  { title: 'The S Wedding Hall', sub: '루아 실장 · Coming Soon', artist: '루아 실장', img: '' },
-  { title: 'Atelier Ceremony', sub: '대표 작가 · Coming Soon', artist: '대표 작가', img: '' },
-  { title: 'White Chapel Mood', sub: '벨라 실장 · Coming Soon', artist: '벨라 실장', img: '' }
+  { title: 'Merry Garden Signature', sub: 'White · Garden Mood', hall: 'White', cover: 'signature.jpg', photos: ['signature.jpg'] },
+  { title: 'Grand Moment Busan', sub: 'Dark · Coming Soon', hall: 'Dark', cover: '', photos: [] },
+  { title: 'Louisbis Munjeong', sub: 'White · Coming Soon', hall: 'White', cover: '', photos: [] },
+  { title: 'The Chapel Hall', sub: 'Chapel · Coming Soon', hall: 'Chapel', cover: '', photos: [] },
+  { title: 'Atelier Dark Hall', sub: 'Dark · Coming Soon', hall: 'Dark', cover: '', photos: [] },
+  { title: 'Wood Chapel Mood', sub: 'Chapel · Coming Soon', hall: 'Chapel', cover: '', photos: [] }
 ];
 
 function renderPortfolio(filter = 'all') {
   const grid = document.getElementById('portfolio-grid');
-  const list = filter === 'all' ? PORTFOLIO_ITEMS : PORTFOLIO_ITEMS.filter(i => i.artist === filter);
-  grid.innerHTML = list.map((item, idx) => `
+  const list = filter === 'all' ? PORTFOLIO_ITEMS : PORTFOLIO_ITEMS.filter(i => i.hall === filter);
+  grid.innerHTML = list.map((item) => `
     <article class="portfolio-item" onclick="openLightbox(${PORTFOLIO_ITEMS.indexOf(item)})">
       <div class="portfolio-thumb">
-        ${item.img
-          ? `<img src="${item.img}" alt="${item.title}">`
-          : `<div class="portfolio-placeholder"><span>PORTFOLIO</span><strong>${item.title}</strong></div>`}
+        ${item.cover
+          ? `<img src="${item.cover}" alt="${item.title}">`
+          : `<div class="portfolio-placeholder"><span>${item.hall}</span><strong>${item.title}</strong></div>`}
       </div>
       <div class="portfolio-caption">${item.title}</div>
       <div class="portfolio-sub">${item.sub}</div>
@@ -990,18 +994,20 @@ function renderPortfolio(filter = 'all') {
   `).join('');
 }
 
-function filterPortfolio(artist, btn) {
+function filterPortfolio(hall, btn) {
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
-  renderPortfolio(artist);
+  renderPortfolio(hall);
 }
 
 function openLightbox(idx) {
   const item = PORTFOLIO_ITEMS[idx];
-  if (!item || !item.img) return;
-  document.getElementById('lb-img').src = item.img;
+  if (!item || !item.photos || !item.photos.length) return;
   document.getElementById('lb-title').textContent = item.title;
-  document.getElementById('lb-meta').textContent = item.sub;
+  document.getElementById('lb-meta').textContent = `${item.hall} · ${item.photos.length}컷`;
+  document.getElementById('lb-photos').innerHTML = item.photos.map(src =>
+    `<img src="${src}" alt="${item.title}" style="width:100%; max-height:72vh; object-fit:contain; background:#F7F5F2;">`
+  ).join('');
   document.getElementById('lightbox-modal').classList.add('open');
 }
 
