@@ -3,349 +3,554 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>메리가든스냅 · 예약 계약 신청서</title>
+<title>MERRY GARDEN · 메리가든스냅</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
   :root {
-    --bg: #F8F8F9;
+    --bg: #FFFFFF;
     --surface: #FFFFFF;
-    --ink: #141416;
-    --ink-muted: #6B7280;
-    --line: #E5E7EB;
-    --accent: #18181B;
-    --accent-light: #F3F4F6;
-    --accent-dark: #000000;
-    --sage: #059669;
-    --sage-soft: #ECFDF5;
-    --radius: 16px;
-    --shadow: 0 2px 14px rgba(17, 24, 39, 0.04);
+    --soft: #FAF9F7;
+    --ink: #1A1A1A;
+    --ink-muted: #767676;
+    --line: #EAEAEA;
+    --line-strong: #1A1A1A;
+    --sage: #2D6A4F;
+    --rose: #B45353;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     padding: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: 'Pretendard Variable', 'Pretendard', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 15px;
-    line-height: 1.6;
+    font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14.5px;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
   }
 
-  .wrap {
-    max-width: 560px;
+  /* Header & Editorial Nav (The Yuil style) */
+  .site-header {
+    max-width: 1080px;
     margin: 0 auto;
-    padding: 24px 18px 64px;
+    padding: 46px 20px 26px;
+    text-align: center;
+  }
+  .brand-mark {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .brand-logo-main {
+    font-family: 'Cormorant Garamond', 'Noto Serif KR', serif;
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1.1;
+    margin: 0;
+    text-transform: uppercase;
+  }
+  .brand-logo-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.34em;
+    color: var(--ink-muted);
+    margin-top: 5px;
+    text-transform: uppercase;
   }
 
-  .header {
-    text-align: center;
-    padding: 10px 0 24px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 22px;
+  .main-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    margin-top: 28px;
+    flex-wrap: wrap;
   }
-  .brand-banner {
-    width: 100%;
-    max-height: 220px;
-    border-radius: 16px;
-    overflow: hidden;
-    margin-bottom: 18px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    position: relative;
-    background: #f0e6e6;
-  }
-  .brand-banner img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-  }
-  .brand-logo-img {
-    width: 84px;
-    height: 84px;
-    border-radius: 50%;
-    object-fit: cover;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-    border: 3px solid #FFFFFF;
-    margin: -42px auto 10px;
-    display: block;
-    position: relative;
-    background: #fff;
-  }
-  .brand-sub {
-    font-family: 'Roboto', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
+  .nav-link {
+    background: none;
+    border: none;
+    padding: 4px 2px 6px;
+    font-family: 'Cormorant Garamond', 'Pretendard Variable', serif;
+    font-size: 15.5px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
     color: var(--ink-muted);
+    cursor: pointer;
+    text-decoration: none;
+    border-bottom: 1.5px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .nav-link:hover { color: var(--ink); }
+  .nav-link.active {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  /* Container */
+  .page-wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 18px 20px 84px;
+  }
+  .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Portfolio Grid */
+  .filter-bar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 15px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+    background: #FAFAFA;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px 20px;
+  }
+  .portfolio-item {
+    cursor: pointer;
+    text-align: center;
+  }
+  .portfolio-thumb {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: #F4F2EE;
+    overflow: hidden;
+    position: relative;
+  }
+  .portfolio-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  .portfolio-item:hover .portfolio-thumb img {
+    transform: scale(1.03);
+  }
+  .portfolio-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #9A958E;
+    background: linear-gradient(160deg, #F7F5F2 0%, #EFECE6 100%);
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .portfolio-placeholder span {
+    font-size: 11px;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     margin-bottom: 6px;
   }
-  .brand-title {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Roboto', sans-serif;
-    font-size: 23px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    margin: 0 0 8px;
+  .portfolio-placeholder strong {
+    font-size: 16px;
+    font-weight: 500;
+    color: #6B6660;
   }
-  .brand-desc {
-    font-size: 13px;
+  .portfolio-caption {
+    margin-top: 10px;
+    font-family: 'Cormorant Garamond', 'Pretendard Variable', serif;
+    font-size: 13.5px;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+  .portfolio-sub {
+    font-size: 11.5px;
     color: var(--ink-muted);
-    margin: 0;
-    word-break: keep-all;
+    margin-top: 1px;
   }
 
+  /* Editorial Product Section */
+  .editorial-wrap {
+    max-width: 740px;
+    margin: 12px auto 0;
+  }
+  .ed-block {
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+  }
+  .ed-block:first-child { border-top: none; padding-top: 8px; }
+  .ed-kicker {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .ed-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0 0 18px;
+    letter-spacing: -0.02em;
+  }
+  .pkg-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .pkg-row {
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    background: var(--soft);
+  }
+  .pkg-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .pkg-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .pkg-price {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .pkg-desc {
+    font-size: 13.5px;
+    color: #4A4A4A;
+    line-height: 1.7;
+  }
+  .ed-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.9;
+  }
+  .ed-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px dashed #ECECEC;
+  }
+  .ed-list li:last-child { border-bottom: none; }
+  .ed-note {
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.7;
+  }
+  .cta-bar {
+    text-align: center;
+    margin-top: 34px;
+  }
+  .btn-editorial {
+    display: inline-block;
+    background: var(--ink);
+    color: #fff;
+    border: 1px solid var(--ink);
+    padding: 13px 34px;
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-editorial:hover {
+    background: #fff;
+    color: var(--ink);
+  }
+
+  /* About */
+  .about-hero {
+    max-width: 720px;
+    margin: 8px auto 0;
+    text-align: center;
+  }
+  .about-hero img.banner {
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    margin-bottom: 24px;
+  }
+  .about-logo {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 14px;
+    display: block;
+    border: 1px solid var(--line);
+  }
+  .about-quote {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 18px;
+    line-height: 1.8;
+    margin: 0 0 14px;
+  }
+  .about-copy {
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.85;
+    word-break: keep-all;
+  }
+  .artist-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 32px;
+    text-align: left;
+  }
+  .artist-card {
+    border: 1px solid var(--line);
+    padding: 18px 16px;
+    background: var(--soft);
+  }
+  .artist-card h4 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 15px;
+    margin: 0 0 6px;
+  }
+  .artist-card p {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin: 0;
+    line-height: 1.65;
+  }
+
+  /* Reservation Form (existing logic, editorial clean skin) */
+  .res-wrap {
+    max-width: 580px;
+    margin: 8px auto 0;
+  }
   .section-card {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 20px 18px;
-    margin-bottom: 16px;
-    box-shadow: var(--shadow);
+    padding: 22px 20px;
+    margin-bottom: 18px;
   }
   .section-title {
     font-family: 'Noto Serif KR', serif;
     font-size: 16px;
     font-weight: 600;
-    margin: 0 0 14px;
-    padding-bottom: 8px;
+    margin: 0 0 16px;
+    padding-bottom: 10px;
     border-bottom: 1px solid var(--line);
     display: flex;
     align-items: center;
     gap: 8px;
   }
-  .section-title span.num {
+  .section-title .num {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 18px;
-    color: var(--accent);
-    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink-muted);
   }
-
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .field { margin-bottom: 14px; }
   .field:last-child { margin-bottom: 0; }
   label.lbl {
     display: block;
     font-size: 13px;
     font-weight: 600;
-    color: var(--ink);
     margin-bottom: 6px;
+    color: var(--ink);
   }
-  label.lbl span.req { color: #C25E5E; margin-left: 2px; }
-  .hint { font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
-
+  .req { color: var(--rose); margin-left: 2px; }
   input[type="text"], input[type="tel"], input[type="date"], input[type="time"], select, textarea {
     width: 100%;
-    background: #FAFAFA;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 12px 14px;
-    font-size: 15px;
-    font-family: inherit;
+    max-width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #D8D8D8;
+    border-radius: 4px;
+    background: #FFF;
     color: var(--ink);
+    font-family: inherit;
+    font-size: 14.5px;
     -webkit-appearance: none;
-    -moz-appearance: none;
     appearance: none;
-    min-height: 48px;
-    box-sizing: border-box;
-  }
-  input[type="date"], input[type="time"] {
-    display: block;
-    position: relative;
-    background-color: #FAFAFA;
-  }
-  input[type="date"]::-webkit-date-and-time-value,
-  input[type="time"]::-webkit-date-and-time-value {
-    text-align: left;
   }
   input:focus, select:focus, textarea:focus {
     outline: none;
-    border-color: var(--accent);
-    background: #FFFFFF;
+    border-color: var(--ink);
   }
-  textarea { resize: vertical; min-height: 80px; }
+  textarea { min-height: 82px; resize: vertical; }
+  .hint { font-size: 12px; color: var(--ink-muted); margin-top: 5px; }
 
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .radio-group { display: flex; gap: 8px; flex-wrap: wrap; }
-  .chip-radio { flex: 1; min-width: 120px; }
-  .chip-radio input { display: none; }
-  .chip-radio label {
-    display: block;
-    text-align: center;
-    background: #FAFAFA;
+  .pkg-detail {
+    background: var(--soft);
     border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 10px 8px;
-    font-size: 13.5px;
-    color: var(--ink-muted);
-    cursor: pointer;
+    padding: 11px 13px;
+    font-size: 12.5px;
+    color: #444;
+    margin-top: 8px;
+    line-height: 1.6;
   }
-  .chip-radio input:checked + label {
-    background: var(--accent-light);
-    border-color: var(--accent);
-    color: var(--accent-dark);
-    font-weight: 600;
+  .event-banner {
+    display: none;
+    background: #FAF5F0;
+    border: 1px solid #E5D6C5;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: #7A532E;
+    margin-top: 8px;
   }
-
   .check-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    background: #FAFAFA;
+    padding: 10px 12px;
     border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 10px 12px;
+    margin-bottom: 8px;
     cursor: pointer;
-    font-size: 14px;
-    margin-bottom: 6px;
-    width: 100%;
+    font-size: 13.5px;
+    background: #FFF;
   }
-  .check-left { display: flex; align-items: center; gap: 8px; }
-  .check-item input[type="checkbox"] {
-    width: 17px;
-    height: 17px;
-    accent-color: var(--accent);
-  }
-  .price-tag {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--accent-dark);
-    white-space: nowrap;
-  }
+  .check-left { display: flex; align-items: center; gap: 9px; }
+  .check-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--ink); }
+  .price-tag { font-size: 12.5px; color: var(--ink-muted); font-weight: 600; white-space: nowrap; }
 
-  .pkg-detail {
-    background: #F8F5F0;
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 12.5px;
-    color: var(--ink-muted);
-    margin-top: 6px;
-    line-height: 1.55;
+  .radio-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .chip-radio input { display: none; }
+  .chip-radio label {
+    display: block;
+    text-align: center;
+    padding: 10px 8px;
+    border: 1px solid #D8D8D8;
+    font-size: 13px;
+    cursor: pointer;
   }
-
-  .event-banner {
-    background: var(--sage-soft);
-    border: 1px solid rgba(79, 111, 88, 0.25);
-    color: var(--sage);
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 12.5px;
+  .chip-radio input:checked + label {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #FFF;
     font-weight: 600;
-    margin-top: 8px;
-    display: none;
   }
 
   .quote-box {
-    background: var(--accent-light);
-    border: 1px solid rgba(176, 130, 83, 0.35);
-    border-radius: 12px;
-    padding: 14px;
-    margin-bottom: 12px;
-    font-size: 13.5px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    padding: 16px;
+    margin-bottom: 14px;
   }
   .quote-row {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 4px;
+    font-size: 13.5px;
+    margin-bottom: 6px;
   }
   .quote-total {
-    border-top: 1px dashed rgba(176, 130, 83, 0.5);
-    padding-top: 8px;
+    border-top: 1px solid #DDD;
+    padding-top: 10px;
     margin-top: 8px;
+    font-size: 16px;
     font-weight: 700;
-    font-size: 15px;
-    color: var(--accent-dark);
   }
-
   .bank-box {
-    background: #F8F6F2;
     border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 13px;
+    padding: 14px;
     font-size: 13.5px;
+    margin-bottom: 14px;
   }
-  .bank-acc {
-    font-family: monospace;
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--accent-dark);
-  }
-
   .terms-box {
-    background: #F8F6F2;
+    background: #FAFAFA;
     border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 12px;
+    padding: 13px;
     font-size: 12.5px;
+    color: #555;
     line-height: 1.7;
-    color: var(--ink-muted);
-    margin: 12px 0;
+    margin-bottom: 12px;
   }
-
   .btn-submit {
     width: 100%;
     background: var(--ink);
-    color: #FAF8F4;
+    color: #FFF;
     border: none;
-    border-radius: 14px;
     padding: 16px;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 600;
+    letter-spacing: 0.04em;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(32, 29, 26, 0.2);
   }
 
+  /* Footer */
+  .site-footer {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 20px 44px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* Modal / Lightbox */
   .modal-overlay {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.72);
     z-index: 1000;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 18px;
   }
   .modal-overlay.open { display: flex; }
   .modal-card {
-    background: var(--surface);
+    background: #FFF;
     width: 100%;
     max-width: 480px;
-    border-radius: 18px;
-    padding: 24px 20px;
+    padding: 26px 22px;
     max-height: 90vh;
     overflow-y: auto;
   }
   .modal-card h3 {
     font-family: 'Noto Serif KR', serif;
-    font-size: 20px;
+    font-size: 19px;
     margin: 0 0 8px;
     text-align: center;
   }
-  .modal-card p {
-    font-size: 13.5px;
-    color: var(--ink-muted);
-    text-align: center;
-    margin: 0 0 16px;
-  }
+  .modal-card p { font-size: 13px; color: var(--ink-muted); text-align: center; margin: 0 0 16px; }
   .result-text {
-    background: #F8F6F2;
+    background: var(--soft);
     border: 1px solid var(--line);
-    border-radius: 12px;
     padding: 14px;
-    font-size: 13px;
+    font-size: 12.5px;
     white-space: pre-wrap;
     user-select: all;
-    line-height: 1.6;
+    line-height: 1.65;
     margin-bottom: 14px;
   }
   .btn-kakao {
@@ -353,271 +558,395 @@
     background: #FEE500;
     color: #191919;
     border: none;
-    border-radius: 12px;
-    padding: 14px;
-    font-size: 15px;
+    padding: 13px;
+    font-size: 14.5px;
     font-weight: 700;
     cursor: pointer;
     margin-bottom: 8px;
   }
   .btn-copy {
     width: 100%;
-    background: var(--surface);
+    background: #FFF;
     color: var(--ink);
     border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 12px;
-    font-size: 14px;
+    padding: 11px;
+    font-size: 13.5px;
     font-weight: 600;
     cursor: pointer;
+  }
+
+  .lightbox-card {
+    background: #FFF;
+    max-width: 560px;
+    width: 100%;
+    padding: 18px;
+    text-align: center;
+  }
+  .lightbox-card img {
+    width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    background: #F7F5F2;
+  }
+  .lightbox-title {
+    font-family: 'Cormorant Garamond', 'Noto Serif KR', serif;
+    font-size: 18px;
+    margin: 12px 0 4px;
+  }
+  .lightbox-meta {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 720px) {
+    .site-header { padding: 34px 16px 20px; }
+    .brand-logo-main { font-size: 24px; }
+    .main-nav { gap: 18px; margin-top: 22px; }
+    .nav-link { font-size: 14.5px; }
+    .portfolio-grid { grid-template-columns: repeat(2, 1fr); gap: 20px 12px; }
+    .artist-grid { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="header">
-    <div class="brand-banner">
-      <img src="signature.jpg" alt="메리가든 시그니처 가든">
-    </div>
-    <img src="logo.jpg" alt="MERRY GARDEN" class="brand-logo-img">
-    <div class="brand-sub">Merry Garden Snap</div>
-    <h1 class="brand-title">본식 아이폰스냅 예약 신청서</h1>
-    <p class="brand-desc">여성 3인 작가 · 모든 보정과 관리는 대표 작가가 직접 진행합니다.<br>아래 양식을 작성해 주시면 견적 확인 및 계약 진행을 도와드립니다.</p>
-  </header>
 
-  <!-- 한눈에 보는 상품·할인·출장비 안내 -->
-  <section class="section-card" style="padding:16px 16px;">
-    <details open>
-      <summary style="cursor:pointer;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:space-between;list-style:none;">
-        <span>📋 한눈에 보는 상품 · 할인 · 출장비 안내</span>
-        <span style="font-size:12px;color:var(--ink-muted);font-weight:500;">접기/펼치기 ▾</span>
-      </summary>
-      <div style="margin-top:14px;display:flex;flex-direction:column;gap:12px;font-size:13px;">
-        <div style="background:#FAFAFA;border:1px solid var(--line);border-radius:12px;padding:12px;">
-          <div style="font-weight:700;margin-bottom:8px;">📸 상품 구성 <span style="font-weight:500;color:var(--ink-muted);">(대표 / 실장)</span></div>
-          <div style="display:flex;flex-direction:column;gap:8px;line-height:1.5;">
-            <div><strong>Basic · 25만 / 20만</strong><br><span style="color:var(--ink-muted);">식전 30분(신부대기실)~본식~원판 · 원본 500장↑ · 클립 3개↑ · 신부픽 5 + 작가픽 5장 · 감사카드 1</span></div>
-            <div><strong>Standard · 30만 / 25만</strong><br><span style="color:var(--ink-muted);">신부대기실~본식~원판~2부 연회장 · 원본 700장↑ · 클립 5개↑ · 신부픽 10 + 작가픽 5장 · 감사카드 2</span></div>
-            <div><strong>Premium · 35만 / 30만</strong><br><span style="color:var(--ink-muted);">웨딩카~신부대기실~본식~원판~2부 · 원본 1000장↑ · 클립 8개↑ · 신부픽 15 + 작가픽 5장 · 감사카드 3</span></div>
-          </div>
-        </div>
-        <div style="background:#FAFAFA;border:1px solid var(--line);border-radius:12px;padding:12px;">
-          <div style="font-weight:700;margin-bottom:6px;">🎁 할인 및 페이백 혜택</div>
-          <div style="color:var(--ink-muted);line-height:1.65;">
-            • 초상권 동의: <strong style="color:var(--ink);">-2만원</strong> + 보정본 5장 추가<br>
-            • 문의 당일(24시간 내) 계약: <strong style="color:var(--ink);">-1만원</strong><br>
-            • 짝꿍 코드 입력: <strong style="color:var(--ink);">-1만원</strong> (두 분 모두 적용)<br>
-            • 루아 실장(부산) 오픈 이벤트: <strong style="color:var(--ink);">-2만원</strong><br>
-            • 계약·촬영 후기 3건 작성 시: <strong style="color:var(--sage);">6만원 페이백</strong> (별도 정산)
-          </div>
-        </div>
-        <div style="background:#FAFAFA;border:1px solid var(--line);border-radius:12px;padding:12px;">
-          <div style="font-weight:700;margin-bottom:6px;">🚗 지역별 출장비</div>
-          <div style="color:var(--ink-muted);line-height:1.65;">
-            • 서울 · 수원 · 용인 · 안양: <strong style="color:var(--ink);">무료</strong> (대표/벨라)<br>
-            • 안산 · 인천 · 경기 북부: <strong style="color:var(--ink);">+6만원</strong> (대표/벨라)<br>
-            • 부산 전지역: <strong style="color:var(--ink);">루아 실장 무료</strong> (대표·벨라 +15만원)<br>
-            • 울산: <strong style="color:var(--ink);">+3만원</strong> (루아 실장)
-          </div>
-        </div>
-      </div>
-    </details>
+<header class="site-header">
+  <a class="brand-mark" onclick="switchTab('portfolio')">
+    <h1 class="brand-logo-main">MERRY GARDEN</h1>
+    <div class="brand-logo-sub">Wedding iPhone Snap</div>
+  </a>
+  <nav class="main-nav">
+    <button class="nav-link active" data-tab="portfolio" onclick="switchTab('portfolio')">Portfolio</button>
+    <button class="nav-link" data-tab="product" onclick="switchTab('product')">Product</button>
+    <button class="nav-link" data-tab="reservation" onclick="switchTab('reservation')">Reservation</button>
+    <button class="nav-link" data-tab="about" onclick="switchTab('about')">About</button>
+    <a class="nav-link" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+</header>
+
+<main class="page-wrap">
+
+  <!-- 1. PORTFOLIO -->
+  <section id="tab-portfolio" class="tab-panel active">
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterPortfolio('all', this)">All</button>
+      <button class="filter-btn" onclick="filterPortfolio('대표 작가', this)">대표 작가</button>
+      <button class="filter-btn" onclick="filterPortfolio('루아 실장', this)">루아 실장</button>
+      <button class="filter-btn" onclick="filterPortfolio('벨라 실장', this)">벨라 실장</button>
+    </div>
+
+    <div class="portfolio-grid" id="portfolio-grid"></div>
+    <p class="ed-note" style="text-align:center; margin-top:34px;">
+      ※ 실제 본식 포트폴리오 컷이 순차적으로 업데이트됩니다. 원하시는 무드나 웨딩홀 레퍼런스는 예약 시 함께 남겨주세요.
+    </p>
   </section>
 
-  <form id="contract-form" onsubmit="handleSubmit(event)">
-    <!-- 1. 신랑·신부님 정보 -->
-    <section class="section-card">
-      <h2 class="section-title"><span class="num">01</span> 신랑 · 신부님 정보</h2>
-      <div class="grid-2">
-        <div class="field">
-          <label class="lbl">신부님 성함<span class="req">*</span></label>
-          <input type="text" id="bride_name" required placeholder="예: 김지연">
-        </div>
-        <div class="field">
-          <label class="lbl">신랑님 성함</label>
-          <input type="text" id="groom_name" placeholder="예: 박민수">
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label class="lbl">신부님 연락처<span class="req">*</span></label>
-          <input type="tel" id="bride_phone" required placeholder="010-0000-0000">
-        </div>
-        <div class="field">
-          <label class="lbl">신랑님 연락처</label>
-          <input type="tel" id="groom_phone" placeholder="010-0000-0000">
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. 예식 정보 -->
-    <section class="section-card">
-      <h2 class="section-title"><span class="num">02</span> 예식 일정 및 장소</h2>
-      <div class="field">
-        <label class="lbl">예식 일자<span class="req">*</span></label>
-        <input type="date" id="wedding_date" required>
-      </div>
-      <div class="field">
-        <label class="lbl">예식 시간<span class="req">*</span></label>
-        <input type="time" id="wedding_time" required value="12:00">
-      </div>
-      <div class="field">
-        <label class="lbl">웨딩홀 및 홀 명<span class="req">*</span></label>
-        <input type="text" id="venue" required placeholder="예: 루이비스 문정점 아모리스홀">
-      </div>
-      <div class="field">
-        <label class="lbl">예식 지역 (출장비 기준)<span class="req">*</span></label>
-        <select id="region" onchange="updateAll()">
-          <option value="seoul_free" data-fee="0">서울 · 수원 · 용인 · 안양 (대표/벨라 무료)</option>
-          <option value="gyeonggi_6" data-fee="60000">안산 · 인천 · 경기 북부 (대표/벨라 +6만원)</option>
-          <option value="busan_free" data-fee="0">부산 전지역 (루아 실장 무료 / 대표·벨라 +15만원)</option>
-          <option value="ulsan_3" data-fee="30000">울산 (루아 실장 +3만원)</option>
-          <option value="other" data-fee="0">그 외 지역 (출장비 별도 문의)</option>
-        </select>
-      </div>
-    </section>
-
-    <!-- 3. 작가 및 상품 선택 -->
-    <section class="section-card">
-      <h2 class="section-title"><span class="num">03</span> 작가 및 상품 선택</h2>
-      <div class="field">
-        <label class="lbl">지정 작가<span class="req">*</span></label>
-        <select id="photographer" onchange="updateAll()">
-          <option value="대표 작가">메리가든 대표 작가 (서울 기반 · iPhone 17pro/16pro 2대)</option>
-          <option value="벨라 실장">벨라 실장 작가 (서울 기반 · 5년차 에디터)</option>
-          <option value="루아 실장">루아 실장 작가 (부산 기반 · 오픈 이벤트 -2만원 진행중)</option>
-        </select>
-        <div class="event-banner" id="lua-banner">🎉 루아 실장 오픈 이벤트 대상! 기본 상품에서 20,000원 즉시 할인 적용됩니다.</div>
-      </div>
-
-      <div class="field">
-        <label class="lbl">예약 상품<span class="req">*</span></label>
-        <select id="package" onchange="updateAll()">
-          <option value="Basic">Basic (식전 30분 ~ 본식 ~ 원판)</option>
-          <option value="Standard">Standard (신부대기실 ~ 본식 ~ 원판 ~ 2부 연회장)</option>
-          <option value="Premium">Premium (웨딩카 ~ 신부대기실 ~ 본식 ~ 원판 ~ 2부)</option>
-        </select>
-        <div class="pkg-detail" id="pkg-detail"></div>
-      </div>
-
-      <div class="field">
-        <label class="lbl">추가 옵션 (선택)</label>
-        <label class="check-item">
-          <span class="check-left"><input type="checkbox" name="opt" value="폴라로이드 2장" data-amt="10000" onchange="updateAll()"> 폴라로이드 2장</span>
-          <span class="price-tag">+10,000원</span>
-        </label>
-        <label class="check-item">
-          <span class="check-left"><input type="checkbox" name="opt" value="보정본 5장 추가" data-amt="10000" onchange="updateAll()"> 보정본 5장 추가</span>
-          <span class="price-tag">+10,000원</span>
-        </label>
-        <label class="check-item">
-          <span class="check-left"><input type="checkbox" name="opt" value="혼주용 감사카드 1장 추가" data-amt="10000" onchange="updateAll()"> 혼주용 감사카드 1장 추가</span>
-          <span class="price-tag">+10,000원</span>
-        </label>
-        <label class="check-item">
-          <span class="check-left"><input type="checkbox" name="opt" value="폐백 추가" data-amt="50000" onchange="updateAll()"> 폐백 추가</span>
-          <span class="price-tag">+50,000원</span>
-        </label>
-        <label class="check-item">
-          <span class="check-left"><input type="checkbox" name="opt" value="촬영 30분 추가" data-amt="30000" onchange="updateAll()"> 촬영 30분 추가</span>
-          <span class="price-tag">+30,000원</span>
-        </label>
-        <label class="check-item">
-          <span class="check-left"><input type="checkbox" name="opt" value="촬영 60분 추가" data-amt="50000" onchange="updateAll()"> 촬영 60분 추가 (첫 예식/식전 연출 추천)</span>
-          <span class="price-tag">+50,000원</span>
-        </label>
-      </div>
-    </section>
-
-    <!-- 4. 할인 혜택 및 요청사항 -->
-    <section class="section-card">
-      <h2 class="section-title"><span class="num">04</span> 할인 혜택 및 요청사항</h2>
-      <div class="field">
-        <label class="lbl">초상권 활용 동의 여부<span class="req">*</span></label>
-        <div class="radio-group">
-          <div class="chip-radio">
-            <input type="radio" id="portrait_y" name="portrait" value="동의" checked onchange="updateAll()">
-            <label for="portrait_y">동의 (-2만원 + 보정 5장↑)</label>
+  <!-- 2. PRODUCT -->
+  <section id="tab-product" class="tab-panel">
+    <div class="editorial-wrap">
+      <div class="ed-block">
+        <div class="ed-kicker">Packages</div>
+        <h2 class="ed-title">본식 아이폰스냅 상품 구성</h2>
+        <div class="pkg-list">
+          <div class="pkg-row">
+            <div class="pkg-head">
+              <span class="pkg-name">Basic</span>
+              <span class="pkg-price">대표 작가 250,000원 · 실장 작가 200,000원</span>
+            </div>
+            <div class="pkg-desc">
+              식전 30분(신부대기실) &gt; 본식 &gt; 원판 촬영<br>
+              원본 500장 이상 · 짧은 클립 3개 이상(10초 내외) · 신부픽 보정본 5장 · 작가픽 보정본 5장 · 감사카드 1개
+            </div>
           </div>
-          <div class="chip-radio">
-            <input type="radio" id="portrait_n" name="portrait" value="비동의" onchange="updateAll()">
-            <label for="portrait_n">비동의 (비공개)</label>
+          <div class="pkg-row">
+            <div class="pkg-head">
+              <span class="pkg-name">Standard</span>
+              <span class="pkg-price">대표 작가 300,000원 · 실장 작가 250,000원</span>
+            </div>
+            <div class="pkg-desc">
+              신부대기실 &gt; 본식 &gt; 원판 촬영 &gt; 2부 연회장<br>
+              원본 700장 이상 · 짧은 클립 3개 이상 · 신부픽 보정본 10장 · 작가픽 보정본 5장 · 감사카드 1개
+            </div>
+          </div>
+          <div class="pkg-row">
+            <div class="pkg-head">
+              <span class="pkg-name">Premium</span>
+              <span class="pkg-price">대표 작가 350,000원 · 실장 작가 300,000원</span>
+            </div>
+            <div class="pkg-desc">
+              웨딩카 &gt; 신부대기실 &gt; 본식 &gt; 원판 촬영 &gt; 2부 연회장<br>
+              원본 1,000장 이상 · 짧은 클립 3개 이상 · 인스타용 릴스 1개(20초 내외) · 신부픽 보정본 10장 · 작가픽 보정본 10장 · 감사카드 3개(신랑·신부·양가 혼주)
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="field">
-        <label class="lbl">기타 적용 할인</label>
-        <label class="check-item">
-          <span class="check-left"><input type="checkbox" id="disc_sameday" onchange="updateAll()"> 문의 당일 계약 (24시간 이내)</span>
-          <span class="price-tag">-10,000원</span>
-        </label>
+      <div class="ed-block">
+        <div class="ed-kicker">Additional Options</div>
+        <h2 class="ed-title">추가 옵션</h2>
+        <ul class="ed-list">
+          <li><span>폴라로이드 2장</span><strong>10,000원</strong></li>
+          <li><span>보정본 5장 추가</span><strong>10,000원</strong></li>
+          <li><span>혼주용 감사카드 1장 추가</span><strong>10,000원</strong></li>
+          <li><span>폐백 추가</span><strong>50,000원</strong></li>
+          <li><span>촬영 30분 추가</span><strong>30,000원</strong></li>
+          <li><span>촬영 60분 추가 (첫 예식·식전 연출 권장)</span><strong>50,000원</strong></li>
+        </ul>
       </div>
 
-      <div class="field">
-        <label class="lbl">짝꿍 코드 (없을 경우 생략)</label>
-        <input type="text" id="buddy_code" placeholder="예: 270221조예지" oninput="updateAll()">
-        <div class="hint">짝꿍 코드 입력 시 두 분 모두에게 10,000원 할인 혜택이 적용됩니다.</div>
+      <div class="ed-block">
+        <div class="ed-kicker">Travel Fee</div>
+        <h2 class="ed-title">지역별 출장비</h2>
+        <ul class="ed-list">
+          <li><span>서울 · 수원 · 용인 · 안양 (대표 / 벨라)</span><strong>무료</strong></li>
+          <li><span>안산 · 인천 · 경기 북부 (대표 / 벨라)</span><strong>+60,000원</strong></li>
+          <li><span>부산 전 지역 (루아 실장)</span><strong>무료 (대표·벨라 +150,000원)</strong></li>
+          <li><span>울산 (루아 실장)</span><strong>+30,000원</strong></li>
+        </ul>
+        <p class="ed-note">* 그 외 전국 모든 지역은 별도 출장 문의를 통해 안내해 드립니다.</p>
       </div>
 
-      <div class="field">
-        <label class="lbl">예약 경로</label>
-        <select id="source">
-          <option value="인스타그램">인스타그램</option>
-          <option value="네이버 / 블로그">네이버 / 블로그</option>
-          <option value="지인 소개">지인 소개</option>
-          <option value="웨딩 카페 / 커뮤니티">웨딩 카페 / 커뮤니티</option>
-          <option value="카카오톡 채널">카카오톡 채널</option>
-          <option value="기타">기타</option>
-        </select>
+      <div class="ed-block">
+        <div class="ed-kicker">Benefits</div>
+        <h2 class="ed-title">할인 및 페이백 혜택</h2>
+        <ul class="ed-list">
+          <li><span>초상권 활용 동의</span><strong>-20,000원 + 보정본 5장↑</strong></li>
+          <li><span>문의 당일(24시간 이내) 계약</span><strong>-10,000원</strong></li>
+          <li><span>짝꿍 코드 할인 (두 분 모두 적용)</span><strong>-10,000원</strong></li>
+          <li><span>루아 실장(부산) 오픈 이벤트</span><strong>-20,000원</strong></li>
+          <li><span>계약 · 촬영 후기 3건 작성 시</span><strong style="color:var(--sage);">60,000원 페이백</strong></li>
+        </ul>
       </div>
 
-      <div class="field">
-        <label class="lbl">사전 요청사항 및 선호 구도</label>
-        <textarea id="memo" placeholder="예: 신부대기실 거울 셀카, 부모님 투샷 등 원하시는 구도를 자유롭게 적어주세요."></textarea>
+      <div class="cta-bar">
+        <button class="btn-editorial" onclick="switchTab('reservation')">예약 견적 확인 및 신청하기</button>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 5. 예상 견적 및 계약금 안내 -->
-    <section class="section-card">
-      <h2 class="section-title"><span class="num">05</span> 예상 견적 및 계약금 안내</h2>
-      <div class="quote-box" id="quote-summary"></div>
+  <!-- 3. RESERVATION -->
+  <section id="tab-reservation" class="tab-panel">
+    <div class="res-wrap">
+      <div style="text-align:center; margin-bottom:24px;">
+        <div class="ed-kicker">Reservation</div>
+        <h2 class="ed-title" style="margin-bottom:6px;">본식 아이폰스냅 예약 신청서</h2>
+        <p style="font-size:13px; color:var(--ink-muted); margin:0;">아래 양식을 작성해 주시면 실시간 예상 견적 확인 및 계약 진행을 도와드립니다.</p>
+      </div>
 
-      <div class="bank-box">
-        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-          <span>예약 계약금</span><strong>100,000원</strong>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
-          <span>입금 계좌</span>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <span class="bank-acc" style="user-select:all;-webkit-user-select:all;">토스뱅크 1000-1908-5348</span>
-            <button type="button" onclick="copyAccount(this)" style="border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer;">계좌 복사</button>
+      <form id="contract-form" onsubmit="handleSubmit(event)">
+        <section class="section-card">
+          <h2 class="section-title"><span class="num">01</span> 신랑 · 신부님 정보</h2>
+          <div class="grid-2">
+            <div class="field">
+              <label class="lbl">신부님 성함<span class="req">*</span></label>
+              <input type="text" id="bride_name" required placeholder="예: 김지연">
+            </div>
+            <div class="field">
+              <label class="lbl">신랑님 성함</label>
+              <input type="text" id="groom_name" placeholder="예: 박민수">
+            </div>
           </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="lbl">신부님 연락처<span class="req">*</span></label>
+              <input type="tel" id="bride_phone" required placeholder="010-0000-0000">
+            </div>
+            <div class="field">
+              <label class="lbl">신랑님 연락처</label>
+              <input type="tel" id="groom_phone" placeholder="010-0000-0000">
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <h2 class="section-title"><span class="num">02</span> 예식 일정 및 장소</h2>
+          <div class="field">
+            <label class="lbl">예식 일자<span class="req">*</span></label>
+            <input type="date" id="wedding_date" required>
+          </div>
+          <div class="field">
+            <label class="lbl">예식 시간<span class="req">*</span></label>
+            <input type="time" id="wedding_time" required value="12:00">
+          </div>
+          <div class="field">
+            <label class="lbl">웨딩홀 및 홀 명<span class="req">*</span></label>
+            <input type="text" id="venue" required placeholder="예: 루이비스 문정점 아모리스홀">
+          </div>
+          <div class="field">
+            <label class="lbl">예식 지역 (출장비 기준)<span class="req">*</span></label>
+            <select id="region" onchange="updateAll()">
+              <option value="seoul_free">서울 · 수원 · 용인 · 안양 (대표/벨라 무료)</option>
+              <option value="gyeonggi_6">안산 · 인천 · 경기 북부 (대표/벨라 +6만원)</option>
+              <option value="busan_free">부산 전지역 (루아 실장 무료 / 대표·벨라 +15만원)</option>
+              <option value="ulsan_3">울산 (루아 실장 +3만원)</option>
+              <option value="other">그 외 지역 (출장비 별도 문의)</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <h2 class="section-title"><span class="num">03</span> 작가 및 상품 선택</h2>
+          <div class="field">
+            <label class="lbl">지정 작가<span class="req">*</span></label>
+            <select id="photographer" onchange="updateAll()">
+              <option value="대표 작가">메리가든 대표 작가 (서울 기반 · iPhone 17pro/16pro 2대)</option>
+              <option value="벨라 실장">벨라 실장 작가 (서울 기반 · 5년차 에디터)</option>
+              <option value="루아 실장">루아 실장 작가 (부산 기반 · 오픈 이벤트 -2만원)</option>
+            </select>
+            <div class="event-banner" id="lua-banner">🎉 루아 실장 오픈 이벤트 대상! 기본 상품에서 20,000원 즉시 할인 적용됩니다.</div>
+          </div>
+
+          <div class="field">
+            <label class="lbl">예약 상품<span class="req">*</span></label>
+            <select id="package" onchange="updateAll()">
+              <option value="Basic">Basic (식전 30분 ~ 본식 ~ 원판)</option>
+              <option value="Standard">Standard (신부대기실 ~ 본식 ~ 원판 ~ 2부 연회장)</option>
+              <option value="Premium">Premium (웨딩카 ~ 신부대기실 ~ 본식 ~ 원판 ~ 2부)</option>
+            </select>
+            <div class="pkg-detail" id="pkg-detail"></div>
+          </div>
+
+          <div class="field">
+            <label class="lbl">추가 옵션 (선택)</label>
+            <label class="check-item"><span class="check-left"><input type="checkbox" name="opt" value="폴라로이드 2장" data-amt="10000" onchange="updateAll()"> 폴라로이드 2장</span><span class="price-tag">+10,000원</span></label>
+            <label class="check-item"><span class="check-left"><input type="checkbox" name="opt" value="보정본 5장 추가" data-amt="10000" onchange="updateAll()"> 보정본 5장 추가</span><span class="price-tag">+10,000원</span></label>
+            <label class="check-item"><span class="check-left"><input type="checkbox" name="opt" value="혼주용 감사카드 1장 추가" data-amt="10000" onchange="updateAll()"> 혼주용 감사카드 1장 추가</span><span class="price-tag">+10,000원</span></label>
+            <label class="check-item"><span class="check-left"><input type="checkbox" name="opt" value="폐백 추가" data-amt="50000" onchange="updateAll()"> 폐백 추가</span><span class="price-tag">+50,000원</span></label>
+            <label class="check-item"><span class="check-left"><input type="checkbox" name="opt" value="촬영 30분 추가" data-amt="30000" onchange="updateAll()"> 촬영 30분 추가</span><span class="price-tag">+30,000원</span></label>
+            <label class="check-item"><span class="check-left"><input type="checkbox" name="opt" value="촬영 60분 추가" data-amt="50000" onchange="updateAll()"> 촬영 60분 추가 (첫 예식/식전 연출 추천)</span><span class="price-tag">+50,000원</span></label>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <h2 class="section-title"><span class="num">04</span> 할인 혜택 및 요청사항</h2>
+          <div class="field">
+            <label class="lbl">초상권 활용 동의 여부<span class="req">*</span></label>
+            <div class="radio-group">
+              <div class="chip-radio">
+                <input type="radio" id="portrait_y" name="portrait" value="동의" checked onchange="updateAll()">
+                <label for="portrait_y">동의 (-2만원 + 보정 5장↑)</label>
+              </div>
+              <div class="chip-radio">
+                <input type="radio" id="portrait_n" name="portrait" value="비동의" onchange="updateAll()">
+                <label for="portrait_n">비동의 (비공개)</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="lbl">기타 적용 할인</label>
+            <label class="check-item">
+              <span class="check-left"><input type="checkbox" id="disc_sameday" onchange="updateAll()"> 문의 당일 계약 (24시간 이내)</span>
+              <span class="price-tag">-10,000원</span>
+            </label>
+          </div>
+
+          <div class="field">
+            <label class="lbl">짝꿍 코드 (없을 경우 생략)</label>
+            <input type="text" id="buddy_code" placeholder="예: 270221조예지" oninput="updateAll()">
+            <div class="hint">짝꿍 코드 입력 시 두 분 모두에게 10,000원 할인 혜택이 적용됩니다.</div>
+          </div>
+
+          <div class="field">
+            <label class="lbl">예약 경로</label>
+            <select id="source">
+              <option value="인스타그램">인스타그램</option>
+              <option value="네이버 / 블로그">네이버 / 블로그</option>
+              <option value="지인 소개">지인 소개</option>
+              <option value="웨딩 카페 / 커뮤니티">웨딩 카페 / 커뮤니티</option>
+              <option value="카카오톡 채널">카카오톡 채널</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="lbl">사전 요청사항 및 선호 구도</label>
+            <textarea id="memo" placeholder="예: 신부대기실 거울 셀카, 부모님 투샷 등 원하시는 구도를 자유롭게 적어주세요."></textarea>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <h2 class="section-title"><span class="num">05</span> 예상 견적 및 계약금 안내</h2>
+          <div class="quote-box" id="quote-summary"></div>
+
+          <div class="bank-box">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <span>예약 계약금</span><strong>100,000원</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+              <span>입금 계좌</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span style="user-select:all;-webkit-user-select:all; font-weight:600;">토스뱅크 1000-1908-5348</span>
+                <button type="button" onclick="copyAccount(this)" style="border:1px solid var(--line);background:#fff;color:var(--ink);padding:4px 9px;font-size:12px;font-weight:600;cursor:pointer;">계좌 복사</button>
+              </div>
+            </div>
+            <div style="font-size:12px; color:var(--ink-muted);">※ 계약·촬영 후기 총 3건 작성 시 <strong>6만원 페이백</strong> (잔금과 별도 정산)</div>
+          </div>
+
+          <div class="terms-box">
+            • 10만원 입금 완료 후 연락주시면 예약 완료 처리해 드립니다. (이벤트 페이백 금액과는 별도로, 취소 시 발생되는 위약금은 10만원으로 동일합니다)<br>
+            • 일정 변경 및 취소는 예식 일자로부터 30일까지 가능하며, 취소 시 예약 계약금은 환불되지 않습니다.<br>
+            • 계약 완료 후 법적 효력이 발생할 수 있는 계약서를 제작하여 예식 2주 전까지 따로 송부드릴 예정입니다.
+          </div>
+
+          <label class="check-item" style="background:#FFF;">
+            <span class="check-left">
+              <input type="checkbox" id="terms_agree" required>
+              <span>위 안내 및 취소·환불 규정에 동의합니다. <strong style="color:var(--rose);">(필수)</strong></span>
+            </span>
+          </label>
+        </section>
+
+        <button type="submit" class="btn-submit">예약 신청서 작성 완료하기</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 4. ABOUT -->
+  <section id="tab-about" class="tab-panel">
+    <div class="about-hero">
+      <img src="signature.jpg" alt="Merry Garden Signature" class="banner">
+      <img src="logo.jpg" alt="MERRY GARDEN" class="about-logo">
+      <p class="about-quote">“화려한 연출보다 그날의 공기와 진심이 담긴<br>가장 자연스러운 순간을 기록합니다.”</p>
+      <p class="about-copy">
+        메리가든스냅은 여성 3인 작가로 운영되는 본식 아이폰스냅 브랜드입니다.<br>
+        모든 촬영본의 색감 보정과 릴스 편집, 고객 응대 및 일정 관리는<br>
+        처음부터 끝까지 대표 작가가 직접 책임지고 진행합니다.
+      </p>
+
+      <div class="artist-grid">
+        <div class="artist-card">
+          <h4>대표 작가 · 서울</h4>
+          <p>iPhone 17 Pro / 16 Pro 2대 운용. 전 상품 보정 총괄 및 서울·경기·전국 메인 촬영.</p>
         </div>
-        <div style="font-size:12px; color:var(--ink-muted);">※ 계약·촬영 후기 총 3건 작성 시 <strong>6만원 페이백</strong> (잔금과 별도 정산)</div>
+        <div class="artist-card">
+          <h4>벨라 실장 · 서울</h4>
+          <p>5년차 에디터 경력의 섬세한 시선. 서울·수원·용인·안양 전 지역 출장비 무료.</p>
+        </div>
+        <div class="artist-card">
+          <h4>루아 실장 · 부산</h4>
+          <p>iPhone 18 Pro 운용. 부산 전 지역 출장비 무료 및 오픈 이벤트 -2만원 진행 중.</p>
+        </div>
       </div>
 
-      <div class="terms-box">
-        • 10만원 입금 완료 후 연락주시면 예약 완료 처리해 드립니다. (이벤트 페이백 금액과는 별도로, 취소 시 발생되는 위약금은 10만원으로 동일합니다)<br>
-        • 일정 변경 및 취소는 예식 일자로부터 30일까지 가능하며, 취소 시 예약 계약금은 환불되지 않습니다.<br>
-        • 계약 완료 후 법적 효력이 발생할 수 있는 계약서를 제작하여 예식 2주 전까지 따로 송부드릴 예정입니다.
+      <div class="cta-bar">
+        <button class="btn-editorial" onclick="switchTab('product')">상품 구조 보기</button>
       </div>
+    </div>
+  </section>
 
-      <label class="check-item" style="background:#FFF;">
-        <span class="check-left">
-          <input type="checkbox" id="terms_agree" required>
-          <span>위 안내 및 취소·환불 규정에 동의합니다. <strong style="color:#C25E5E;">(필수)</strong></span>
-        </span>
-      </label>
-    </section>
+</main>
 
-    <button type="submit" class="btn-submit">예약 신청서 작성 완료하기</button>
-  </form>
-</div>
+<footer class="site-footer">
+  MERRY GARDEN SNAP · 여성 3인 본식 아이폰스냅 · COPYRIGHT (C) MERRY GARDEN. ALL RIGHTS RESERVED.
+</footer>
 
+<!-- Reservation Success Modal -->
 <div class="modal-overlay" id="success-modal">
   <div class="modal-card">
-    <h3>신청서가 완성되었습니다! 💐</h3>
+    <h3>신청서가 완성되었습니다 💐</h3>
     <p>아래 내용을 복사해 메리가든스냅 카카오톡 채널에 보내주시면 확인 후 예약 확정 도와드릴게요.</p>
     <div class="result-text" id="result-summary"></div>
     <button class="btn-kakao" onclick="copyResult()">카카오톡 전달용 양식 복사하기</button>
@@ -625,7 +954,71 @@
   </div>
 </div>
 
+<!-- Lightbox Modal -->
+<div class="modal-overlay" id="lightbox-modal" onclick="closeLightbox(event)">
+  <div class="lightbox-card" onclick="event.stopPropagation()">
+    <img id="lb-img" src="" alt="">
+    <div class="lightbox-title" id="lb-title"></div>
+    <div class="lightbox-meta" id="lb-meta"></div>
+    <button class="btn-copy" onclick="closeLightbox()">닫기</button>
+  </div>
+</div>
+
 <script>
+const PORTFOLIO_ITEMS = [
+  { title: 'Merry Garden Signature', sub: '대표 작가 · Garden Mood', artist: '대표 작가', img: 'signature.jpg' },
+  { title: 'Grand Moment Busan', sub: '루아 실장 · Coming Soon', artist: '루아 실장', img: '' },
+  { title: 'Louisbis Munjeong', sub: '벨라 실장 · Coming Soon', artist: '벨라 실장', img: '' },
+  { title: 'The S Wedding Hall', sub: '루아 실장 · Coming Soon', artist: '루아 실장', img: '' },
+  { title: 'Atelier Ceremony', sub: '대표 작가 · Coming Soon', artist: '대표 작가', img: '' },
+  { title: 'White Chapel Mood', sub: '벨라 실장 · Coming Soon', artist: '벨라 실장', img: '' }
+];
+
+function renderPortfolio(filter = 'all') {
+  const grid = document.getElementById('portfolio-grid');
+  const list = filter === 'all' ? PORTFOLIO_ITEMS : PORTFOLIO_ITEMS.filter(i => i.artist === filter);
+  grid.innerHTML = list.map((item, idx) => `
+    <article class="portfolio-item" onclick="openLightbox(${PORTFOLIO_ITEMS.indexOf(item)})">
+      <div class="portfolio-thumb">
+        ${item.img
+          ? `<img src="${item.img}" alt="${item.title}">`
+          : `<div class="portfolio-placeholder"><span>PORTFOLIO</span><strong>${item.title}</strong></div>`}
+      </div>
+      <div class="portfolio-caption">${item.title}</div>
+      <div class="portfolio-sub">${item.sub}</div>
+    </article>
+  `).join('');
+}
+
+function filterPortfolio(artist, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderPortfolio(artist);
+}
+
+function openLightbox(idx) {
+  const item = PORTFOLIO_ITEMS[idx];
+  if (!item || !item.img) return;
+  document.getElementById('lb-img').src = item.img;
+  document.getElementById('lb-title').textContent = item.title;
+  document.getElementById('lb-meta').textContent = item.sub;
+  document.getElementById('lightbox-modal').classList.add('open');
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox-modal').classList.remove('open');
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.nav-link[data-tab]').forEach(el => {
+    el.classList.toggle('active', el.dataset.tab === name);
+  });
+  document.querySelectorAll('.tab-panel').forEach(p => {
+    p.classList.toggle('active', p.id === 'tab-' + name);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 const PACKAGES = {
   Basic: {
     rep: 250000, staff: 200000,
@@ -668,24 +1061,12 @@ function computeQuote() {
 
   let discSum = 0;
   const discList = [];
-  if (isLua) {
-    discSum += 20000;
-    discList.push('루아 실장 오픈이벤트(-2만)');
-  }
+  if (isLua) { discSum += 20000; discList.push('루아 실장 오픈이벤트(-2만)'); }
   const portrait = document.querySelector('input[name="portrait"]:checked').value;
-  if (portrait === '동의') {
-    discSum += 20000;
-    discList.push('초상권 동의(-2만)');
-  }
-  if (document.getElementById('disc_sameday').checked) {
-    discSum += 10000;
-    discList.push('당일계약(-1만)');
-  }
+  if (portrait === '동의') { discSum += 20000; discList.push('초상권 동의(-2만)'); }
+  if (document.getElementById('disc_sameday').checked) { discSum += 10000; discList.push('당일계약(-1만)'); }
   const buddy = document.getElementById('buddy_code').value.trim();
-  if (buddy) {
-    discSum += 10000;
-    discList.push('짝꿍할인(-1만)');
-  }
+  if (buddy) { discSum += 10000; discList.push('짝꿍할인(-1만)'); }
 
   const total = Math.max(0, basePrice + travelFee + optSum - discSum);
   const balance = Math.max(0, total - 100000);
@@ -696,7 +1077,6 @@ function updateAll() {
   const q = computeQuote();
   document.getElementById('lua-banner').style.display = q.isLua ? 'block' : 'none';
   document.getElementById('pkg-detail').textContent = PACKAGES[q.pkgKey].desc;
-
   document.getElementById('quote-summary').innerHTML = `
     <div class="quote-row"><span>${q.pkgKey} (${q.photographer})</span><span>${fmt(q.basePrice)}</span></div>
     ${q.travelFee ? `<div class="quote-row"><span>출장비</span><span>+${fmt(q.travelFee)}</span></div>` : ''}
@@ -754,31 +1134,16 @@ function copyResult() {
   const text = document.getElementById('result-summary').textContent;
   const fallbackCopy = () => {
     const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.top = '0';
-    ta.style.left = '-9999px';
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    ta.setSelectionRange(0, text.length);
-    let ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
     document.body.removeChild(ta);
-    if (ok) {
-      alert('계약 양식이 복사되었습니다! 채팅창에 붙여넣어 주세요 :)');
-    } else {
-      alert('아래 양식 글자를 길게 눌러 전체 선택 후 복사해 주세요!');
-    }
+    alert(ok ? '계약 양식이 복사되었습니다! 채팅창에 붙여넣어 주세요 :)' : '아래 양식 글자를 길게 눌러 전체 선택 후 복사해 주세요!');
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => {
-      alert('계약 양식이 복사되었습니다! 채팅창에 붙여넣어 주세요 :)');
-    }).catch(fallbackCopy);
-  } else {
-    fallbackCopy();
-  }
+    navigator.clipboard.writeText(text).then(() => alert('계약 양식이 복사되었습니다! 채팅창에 붙여넣어 주세요 :)')).catch(fallbackCopy);
+  } else { fallbackCopy(); }
 }
 
 function copyAccount(btn) {
@@ -790,30 +1155,20 @@ function copyAccount(btn) {
   };
   const fallback = () => {
     const ta = document.createElement('textarea');
-    ta.value = acc;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.top = '0';
-    ta.style.left = '-9999px';
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    ta.setSelectionRange(0, acc.length);
+    ta.value = acc; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, acc.length);
     try { document.execCommand('copy'); } catch (e) {}
-    document.body.removeChild(ta);
-    done();
+    document.body.removeChild(ta); done();
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(acc).then(done).catch(fallback);
-  } else {
-    fallback();
-  }
+  } else { fallback(); }
 }
 
-function closeModal() {
-  document.getElementById('success-modal').classList.remove('open');
-}
+function closeModal() { document.getElementById('success-modal').classList.remove('open'); }
 
+renderPortfolio('all');
 updateAll();
 </script>
 </body>
