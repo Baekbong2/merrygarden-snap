@@ -105,10 +105,38 @@
   @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
   /* Portfolio Grid */
+  .hall-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    border-bottom: 1px solid var(--line);
+    margin: 0 auto 16px;
+    max-width: 520px;
+  }
+  .hall-tab {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 10px 4px;
+    font-family: 'Cormorant Garamond', 'Pretendard Variable', serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    cursor: pointer;
+    margin-bottom: -1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .hall-tab:hover { color: var(--ink); }
+  .hall-tab.active {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+    font-weight: 600;
+  }
   .filter-bar {
     display: flex;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     margin-bottom: 28px;
     flex-wrap: wrap;
   }
@@ -630,13 +658,13 @@
 
   <!-- 1. PORTFOLIO -->
   <section id="tab-portfolio" class="tab-panel active">
-    <div class="filter-bar" style="margin-bottom:10px;">
-      <button class="filter-btn active" onclick="setHallFilter('all', this)">All Halls</button>
-      <button class="filter-btn" onclick="setHallFilter('Dark', this)">Dark</button>
-      <button class="filter-btn" onclick="setHallFilter('White', this)">White</button>
-      <button class="filter-btn" onclick="setHallFilter('Chapel', this)">Chapel</button>
+    <div class="hall-tabs">
+      <button class="hall-tab active" onclick="setHallFilter('all', this)">All</button>
+      <button class="hall-tab" onclick="setHallFilter('Dark', this)">Dark</button>
+      <button class="hall-tab" onclick="setHallFilter('White', this)">White</button>
+      <button class="hall-tab" onclick="setHallFilter('Chapel', this)">Chapel</button>
     </div>
-    <div class="filter-bar" style="margin-bottom:28px;">
+    <div class="filter-bar">
       <button class="filter-btn artist-btn active" onclick="setArtistFilter('all', this)">전체 작가</button>
       <button class="filter-btn artist-btn" onclick="setArtistFilter('대표 작가', this)">대표 작가</button>
       <button class="filter-btn artist-btn" onclick="setArtistFilter('루아 실장', this)">루아 실장</button>
@@ -1012,7 +1040,7 @@ function renderPortfolio() {
 
 function setHallFilter(hall, btn) {
   currentHall = hall;
-  document.querySelectorAll('.filter-btn:not(.artist-btn)').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.hall-tab').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
   renderPortfolio();
 }
