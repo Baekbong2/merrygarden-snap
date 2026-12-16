@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   :root {
     --bg: #FFFFFF;
@@ -1011,7 +1012,11 @@
 </div>
 
 <script>
-const PORTFOLIO_ITEMS = [
+const SB_URL = '';
+const SB_KEY = '';
+const sbClient = (SB_URL && SB_KEY && window.supabase) ? window.supabase.createClient(SB_URL, SB_KEY) : null;
+
+let PORTFOLIO_ITEMS = [
   { title: 'Merry Garden Signature', hall: 'White', artist: '대표 작가', note: 'Garden Mood', cover: 'signature.jpg', photos: ['signature.jpg'] },
   { title: 'Grand Moment Busan', hall: 'Dark', artist: '루아 실장', note: 'Coming Soon', cover: '', photos: [] },
   { title: 'Louisbis Munjeong', hall: 'White', artist: '벨라 실장', note: 'Coming Soon', cover: '', photos: [] },
@@ -1019,6 +1024,15 @@ const PORTFOLIO_ITEMS = [
   { title: 'Atelier Dark Hall', hall: 'Dark', artist: '벨라 실장', note: 'Coming Soon', cover: '', photos: [] },
   { title: 'Wood Chapel Mood', hall: 'Chapel', artist: '루아 실장', note: 'Coming Soon', cover: '', photos: [] }
 ];
+
+async function syncPortfolioFromServer() {
+  if (!sbClient) return;
+  const { data, error } = await sbClient.from('portfolio_halls').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true });
+  if (!error && data && data.length) {
+    PORTFOLIO_ITEMS = data;
+    renderPortfolio();
+  }
+}
 
 const ARTIST_BIOS = {
   '대표 작가': '<strong>대표 작가 · 서울</strong> — iPhone 17 Pro / 16 Pro 2대 운용 · 전 상품 색감 보정과 고객 관리를 직접 총괄합니다.',
@@ -1207,6 +1221,14 @@ function handleSubmit(e) {
 - 일정 변경 및 취소는 예식 일자로 부터 30일까지 가능하며, 취소 시 예약 계약금은 환불되지 않습니다.
 - 계약 완료 후 법적 효력 발생할 수 있는 계약서 제작하여 예식 2주 전까지 따로 송부드릴 예정입니다.`;
 
+  if (sbClient) {
+    sbClient.from('reservations').insert([{
+      bride_name: bride, groom_name: groom, bride_phone: bridePhone, groom_phone: groomPhone,
+      wedding_date: date, wedding_time: time, venue: venue,
+      photographer: q.photographer, package: q.pkgKey, total_amount: q.total, summary_text: text
+    }]).then(() => {});
+  }
+
   document.getElementById('result-summary').textContent = text;
   document.getElementById('success-modal').classList.add('open');
 }
@@ -1250,6 +1272,7 @@ function copyAccount(btn) {
 function closeModal() { document.getElementById('success-modal').classList.remove('open'); }
 
 renderPortfolio();
+syncPortfolioFromServer();
 updateAll();
 </script>
 </body>
