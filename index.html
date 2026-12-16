@@ -630,11 +630,17 @@
 
   <!-- 1. PORTFOLIO -->
   <section id="tab-portfolio" class="tab-panel active">
-    <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterPortfolio('all', this)">All</button>
-      <button class="filter-btn" onclick="filterPortfolio('Dark', this)">Dark</button>
-      <button class="filter-btn" onclick="filterPortfolio('White', this)">White</button>
-      <button class="filter-btn" onclick="filterPortfolio('Chapel', this)">Chapel</button>
+    <div class="filter-bar" style="margin-bottom:10px;">
+      <button class="filter-btn active" onclick="setHallFilter('all', this)">All Halls</button>
+      <button class="filter-btn" onclick="setHallFilter('Dark', this)">Dark</button>
+      <button class="filter-btn" onclick="setHallFilter('White', this)">White</button>
+      <button class="filter-btn" onclick="setHallFilter('Chapel', this)">Chapel</button>
+    </div>
+    <div class="filter-bar" style="margin-bottom:28px;">
+      <button class="filter-btn artist-btn active" onclick="setArtistFilter('all', this)">전체 작가</button>
+      <button class="filter-btn artist-btn" onclick="setArtistFilter('대표 작가', this)">대표 작가</button>
+      <button class="filter-btn artist-btn" onclick="setArtistFilter('루아 실장', this)">루아 실장</button>
+      <button class="filter-btn artist-btn" onclick="setArtistFilter('벨라 실장', this)">벨라 실장</button>
     </div>
 
     <div class="portfolio-grid" id="portfolio-grid"></div>
@@ -970,41 +976,59 @@
 
 <script>
 const PORTFOLIO_ITEMS = [
-  { title: 'Merry Garden Signature', sub: 'White · Garden Mood', hall: 'White', cover: 'signature.jpg', photos: ['signature.jpg'] },
-  { title: 'Grand Moment Busan', sub: 'Dark · Coming Soon', hall: 'Dark', cover: '', photos: [] },
-  { title: 'Louisbis Munjeong', sub: 'White · Coming Soon', hall: 'White', cover: '', photos: [] },
-  { title: 'The Chapel Hall', sub: 'Chapel · Coming Soon', hall: 'Chapel', cover: '', photos: [] },
-  { title: 'Atelier Dark Hall', sub: 'Dark · Coming Soon', hall: 'Dark', cover: '', photos: [] },
-  { title: 'Wood Chapel Mood', sub: 'Chapel · Coming Soon', hall: 'Chapel', cover: '', photos: [] }
+  { title: 'Merry Garden Signature', hall: 'White', artist: '대표 작가', note: 'Garden Mood', cover: 'signature.jpg', photos: ['signature.jpg'] },
+  { title: 'Grand Moment Busan', hall: 'Dark', artist: '루아 실장', note: 'Coming Soon', cover: '', photos: [] },
+  { title: 'Louisbis Munjeong', hall: 'White', artist: '벨라 실장', note: 'Coming Soon', cover: '', photos: [] },
+  { title: 'The Chapel Hall', hall: 'Chapel', artist: '대표 작가', note: 'Coming Soon', cover: '', photos: [] },
+  { title: 'Atelier Dark Hall', hall: 'Dark', artist: '벨라 실장', note: 'Coming Soon', cover: '', photos: [] },
+  { title: 'Wood Chapel Mood', hall: 'Chapel', artist: '루아 실장', note: 'Coming Soon', cover: '', photos: [] }
 ];
 
-function renderPortfolio(filter = 'all') {
+let currentHall = 'all';
+let currentArtist = 'all';
+
+function renderPortfolio() {
   const grid = document.getElementById('portfolio-grid');
-  const list = filter === 'all' ? PORTFOLIO_ITEMS : PORTFOLIO_ITEMS.filter(i => i.hall === filter);
+  const list = PORTFOLIO_ITEMS.filter(i =>
+    (currentHall === 'all' || i.hall === currentHall) &&
+    (currentArtist === 'all' || i.artist === currentArtist)
+  );
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1 / -1; text-align:center; padding:48px 0; color:var(--ink-muted); font-size:13.5px;">해당 조건의 포트폴리오가 아직 준비 중입니다.</div>`;
+    return;
+  }
   grid.innerHTML = list.map((item) => `
     <article class="portfolio-item" onclick="openLightbox(${PORTFOLIO_ITEMS.indexOf(item)})">
       <div class="portfolio-thumb">
         ${item.cover
           ? `<img src="${item.cover}" alt="${item.title}">`
-          : `<div class="portfolio-placeholder"><span>${item.hall}</span><strong>${item.title}</strong></div>`}
+          : `<div class="portfolio-placeholder"><span>${item.hall} · ${item.artist}</span><strong>${item.title}</strong></div>`}
       </div>
       <div class="portfolio-caption">${item.title}</div>
-      <div class="portfolio-sub">${item.sub}</div>
+      <div class="portfolio-sub">${item.hall} · ${item.artist}${item.note && item.note !== 'Coming Soon' ? ' · ' + item.note : ''}</div>
     </article>
   `).join('');
 }
 
-function filterPortfolio(hall, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+function setHallFilter(hall, btn) {
+  currentHall = hall;
+  document.querySelectorAll('.filter-btn:not(.artist-btn)').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
-  renderPortfolio(hall);
+  renderPortfolio();
+}
+
+function setArtistFilter(artist, btn) {
+  currentArtist = artist;
+  document.querySelectorAll('.filter-btn.artist-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderPortfolio();
 }
 
 function openLightbox(idx) {
   const item = PORTFOLIO_ITEMS[idx];
   if (!item || !item.photos || !item.photos.length) return;
   document.getElementById('lb-title').textContent = item.title;
-  document.getElementById('lb-meta').textContent = `${item.hall} · ${item.photos.length}컷`;
+  document.getElementById('lb-meta').textContent = `${item.hall} · ${item.artist} · ${item.photos.length}컷`;
   document.getElementById('lb-photos').innerHTML = item.photos.map(src =>
     `<img src="${src}" alt="${item.title}" style="width:100%; max-height:72vh; object-fit:contain; background:#F7F5F2;">`
   ).join('');
@@ -1174,7 +1198,7 @@ function copyAccount(btn) {
 
 function closeModal() { document.getElementById('success-modal').classList.remove('open'); }
 
-renderPortfolio('all');
+renderPortfolio();
 updateAll();
 </script>
 </body>
